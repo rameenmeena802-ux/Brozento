@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Search, Heart, ShoppingCart, Menu, User, LogOut, Package } from 'lucide-react';
+import { Search, Heart, ShoppingCart, Menu, User, LogOut, Package, X } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { getSettings } from '../services/api';
 import { useCart } from '../context/CartContext';
@@ -8,6 +8,8 @@ const Navbar = () => {
   const [settings, setSettings] = useState({});
   const [user, setUser] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  const [pages, setPages] = useState([]);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { getCartCount } = useCart();
   const navigate = useNavigate();
 
@@ -15,7 +17,21 @@ const Navbar = () => {
     getSettings().then(data => setSettings(data));
     const storedUser = localStorage.getItem('user');
     if (storedUser) setUser(JSON.parse(storedUser));
+    // Dynamic Pages - Theme Editor ke liye
+    fetch('https://brozento-backend.vercel.app/api/pages')
+      .then(r => r.json())
+      .then(d => setPages(Array.isArray(d) ? d : []))
+      .catch(() => {});
   }, []);
+
+  // ===== THEME EDITOR SE HEADER MENU =====
+  // Agar headerShowPages OFF hai to koi page nahi dikhega
+  // Agar headerMenuIds me kuch tick kiya hai to sirf wohi dikhenge
+  // Agar kuch tick nahi kiya to sab dikhenge
+  const headerPages = settings.headerShowPages === false ? [] :
+    (settings.headerMenuIds && settings.headerMenuIds.length > 0
+      ? pages.filter(p => settings.headerMenuIds.includes(p._id))
+      : pages);
 
   const handleLogout = () => {
     localStorage.removeItem('userToken');
@@ -28,6 +44,7 @@ const Navbar = () => {
     e.preventDefault();
     if (searchTerm.trim()) {
       navigate(`/shop?search=${searchTerm}`);
+      setMobileOpen(false);
     }
   };
 
@@ -51,7 +68,7 @@ const Navbar = () => {
 
       <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <button className="lg:hidden text-brozentoDark"><Menu size={24} /></button>
+          <button onClick={() => setMobileOpen(true)} className="lg:hidden text-brozentoDark"><Menu size={24} /></button>
           <Link to="/" className="flex items-center gap-2">
             {settings.logoUrl ? (
               <img src={settings.logoUrl} alt="Logo" className="h-10" />
@@ -62,12 +79,14 @@ const Navbar = () => {
           </Link>
         </div>
 
-    
-
-        <nav className="hidden lg:flex items-center gap-8 font-semibold text-gray-700 text-sm">
+        {/* DESKTOP MENU - THEME EDITOR SE CONTROL */}
+        <nav className="hidden lg:flex items-center gap-7 font-semibold text-gray-700 text-sm">
           <Link to="/" className="hover:text-brozentoRed transition">Home</Link>
           <Link to="/shop" className="hover:text-brozentoRed transition">Shop All</Link>
-          <Link to="/contact" className="hover:text-brozentoRed transition">Contact</Link> {/* YEH NAYA HAI */}
+          {headerPages.slice(0, 4).map((p) => (
+            <Link key={p._id} to={`/page/${p.slug}`} className="hover:text-brozentoRed transition">{p.title}</Link>
+          ))}
+          <Link to="/contact" className="hover:text-brozentoRed transition">Contact</Link>
         </nav>
 
         <div className="flex items-center gap-4">
@@ -98,7 +117,7 @@ const Navbar = () => {
             </Link>
           )}
 
-          <button className="text-gray-600 hover:text-brozentoRed relative"><Heart size={22} /></button>
+          <button className="text-gray-600 hover:text-brozentoRed relative hidden sm:block"><Heart size={22} /></button>
           
           <Link to="/cart" className="relative text-gray-600 hover:text-brozentoRed">
             <ShoppingCart size={22} />
@@ -108,6 +127,32 @@ const Navbar = () => {
           </Link>
         </div>
       </div>
+
+      {/* MOBILE MENU - Pehle kaam nahi karta tha, ab karega */}
+      {mobileOpen && (
+        <div className="fixed inset-0 bg-black/50 z-[60] lg:hidden" onClick={() => setMobileOpen(false)}>
+          <div className="bg-white w-[85%] max-w-xs h-full p-5 shadow-xl overflow-y-auto" onClick={e => e.stopPropagation()}>
+            <div className="flex justify-between items-center mb-6">
+              <h2 className="font-extrabold text-xl">{settings.siteName || "BROZENTO"}</h2>
+              <button onClick={() => setMobileOpen(false)}><X size={24} /></button>
+            </div>
+            <form onSubmit={handleSearch} className="flex items-center bg-gray-100 rounded-full px-3 py-2 mb-5">
+              <Search size={18} className="text-gray-500" />
+              <input type="text" placeholder="Search masalas..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="bg-transparent outline-none ml-2 w-full text-sm" />
+            </form>
+            <div className="flex flex-col gap-4 font-semibold text-gray-800">
+              <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
+              <Link to="/shop" onClick={() => setMobileOpen(false)}>Shop All</Link>
+              {headerPages.map((p) => (
+                <Link key={p._id} to={`/page/${p.slug}`} onClick={() => setMobileOpen(false)}>{p.title}</Link>
+              ))}
+              <Link to="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
+              <Link to="/my-orders" onClick={() => setMobileOpen(false)}>My Orders</Link>
+              {!user && <Link to="/login" onClick={() => setMobileOpen(false)}>Login / Register</Link>}
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 };
