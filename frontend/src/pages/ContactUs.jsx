@@ -47,14 +47,14 @@ const ContactUs = () => {
                 <div className="bg-red-50 p-3 rounded-full text-brozentoRed"><Phone size={24} /></div>
                 <div>
                   <p className="font-semibold text-gray-800">Phone / WhatsApp</p>
-                  <p className="text-gray-600">+92 300 1234567</p>
+                  <p className="text-gray-600">+92 334 8248381</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
                 <div className="bg-red-50 p-3 rounded-full text-brozentoRed"><Mail size={24} /></div>
                 <div>
                   <p className="font-semibold text-gray-800">Email</p>
-                  <p className="text-gray-600">info@brozento.pk</p>
+                  <p className="text-gray-600">brozentoofficial.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
