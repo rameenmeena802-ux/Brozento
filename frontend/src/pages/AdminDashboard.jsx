@@ -18,9 +18,9 @@ const AdminDashboard = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState('');
-  const [description, setDescription] = useState(''); // NAYA
-  const [metaDescription, setMetaDescription] = useState(''); // NAYA
-  const [tags, setTags] = useState(''); // NAYA
+  const [description, setDescription] = useState('');
+  const [metaDescription, setMetaDescription] = useState('');
+  const [tags, setTags] = useState('');
   const [price, setPrice] = useState('');
   const [oldPrice, setOldPrice] = useState('');
   const [image, setImage] = useState(null);
@@ -31,10 +31,10 @@ const AdminDashboard = () => {
   const [uploading, setUploading] = useState(false);
   const [isEditing, setIsEditing] = useState(false);
   const [editId, setEditId] = useState(null);
-  const [minQty, setMinQty] = useState(1); // NAYA
-  const [maxQty, setMaxQty] = useState(10); // NAYA
+  const [minQty, setMinQty] = useState(1);
+  const [maxQty, setMaxQty] = useState(10);
 
-  // Variants State (NAYA)
+  // Variants State
   const [variants, setVariants] = useState([]);
   const [newVariantName, setNewVariantName] = useState('');
   const [newVariantPrice, setNewVariantPrice] = useState('');
@@ -55,11 +55,12 @@ const AdminDashboard = () => {
   const [catName, setCatName] = useState('');
   const [catImage, setCatImage] = useState('');
 
-  // Page States
+  // Page States - NAYA UPDATED
   const [pages, setPages] = useState([]);
   const [pageTitle, setPageTitle] = useState('');
-  const [pageSlug, setPageSlug] = useState('');
   const [pageContent, setPageContent] = useState('');
+  const [pageMetaDescription, setPageMetaDescription] = useState('');
+  const [pageTags, setPageTags] = useState('');
   const [editPageId, setEditPageId] = useState(null);
 
   // Message States
@@ -306,9 +307,13 @@ const AdminDashboard = () => {
     }
   };
 
+  // NAYA UPDATED - handleAddPage
   const handleAddPage = async (e) => {
     e.preventDefault();
     try {
+      // Title se URL (slug) banayein
+      const generatedSlug = pageTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
+
       const method = editPageId ? 'PUT' : 'POST';
       const url = editPageId 
         ? `${API_BASE}/pages/${editPageId}` 
@@ -317,12 +322,18 @@ const AdminDashboard = () => {
       const res = await fetch(url, {
         method: method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title: pageTitle, slug: pageSlug, content: pageContent }),
+        body: JSON.stringify({ 
+          title: pageTitle, 
+          slug: generatedSlug,
+          content: pageContent,
+          metaDescription: pageMetaDescription,
+          tags: pageTags.split(',').map(t => t.trim()).filter(t => t !== '')
+        }),
       });
 
       if (res.ok) {
         alert(editPageId ? 'Page Updated!' : 'Page Added!');
-        setPageTitle(''); setPageSlug(''); setPageContent(''); setEditPageId(null);
+        setPageTitle(''); setPageContent(''); setPageMetaDescription(''); setPageTags(''); setEditPageId(null);
         fetchPages();
       } else {
         const data = await res.json();
@@ -340,11 +351,13 @@ const AdminDashboard = () => {
     }
   };
 
+  // NAYA UPDATED - handleEditPage
   const handleEditPage = (page) => {
     setEditPageId(page._id);
     setPageTitle(page.title);
-    setPageSlug(page.slug);
     setPageContent(page.content);
+    setPageMetaDescription(page.metaDescription || '');
+    setPageTags(page.tags?.join(', ') || '');
     window.scrollTo(0, 0);
   };
 
@@ -584,24 +597,43 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* PAGES TAB */}
+      {/* PAGES TAB - NAYA UPDATED */}
       {activeTab === 'pages' && (
         <div className="container mx-auto p-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-1 bg-white p-6 rounded-xl shadow-md h-max sticky top-6">
-            <h2 className="text-xl font-bold mb-4 flex items-center gap-2"><PlusCircle size={20} /> {editPageId ? 'Edit Page' : 'Add New Page'}</h2>
+            <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+              <PlusCircle size={20} /> {editPageId ? 'Edit Page' : 'Add New Page'}
+            </h2>
             <form onSubmit={handleAddPage} className="space-y-4">
               <input type="text" placeholder="Page Title (e.g. About Us)" value={pageTitle} onChange={(e) => setPageTitle(e.target.value)} required className="w-full px-3 py-2 border rounded" />
-              <input type="text" placeholder="Page URL (e.g. about-us)" value={pageSlug} onChange={(e) => setPageSlug(e.target.value)} required className="w-full px-3 py-2 border rounded" />
               <textarea placeholder="Page Content (HTML ya Text likhein)" value={pageContent} onChange={(e) => setPageContent(e.target.value)} required rows="6" className="w-full px-3 py-2 border rounded"></textarea>
+              <textarea placeholder="Meta Description (SEO ke liye - 150 characters)" value={pageMetaDescription} onChange={(e) => setPageMetaDescription(e.target.value)} rows="2" className="w-full px-3 py-2 border rounded"></textarea>
+              <input type="text" placeholder="Tags (comma separated: about, brozento, masala)" value={pageTags} onChange={(e) => setPageTags(e.target.value)} className="w-full px-3 py-2 border rounded" />
               <div className="flex gap-2">
                 <button type="submit" className="flex-1 bg-brozentoRed text-white font-bold py-2 rounded hover:bg-red-700 transition">{editPageId ? 'Update Page' : 'Add Page'}</button>
-                {editPageId && (<button type="button" onClick={() => { setEditPageId(null); setPageTitle(''); setPageSlug(''); setPageContent(''); }} className="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Cancel</button>)}
+                {editPageId && (<button type="button" onClick={() => { setEditPageId(null); setPageTitle(''); setPageContent(''); setPageMetaDescription(''); setPageTags(''); }} className="bg-gray-300 px-4 py-2 rounded hover:bg-gray-400">Cancel</button>)}
               </div>
             </form>
           </div>
           <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
             <h2 className="text-xl font-bold mb-4">All Pages ({pages.length})</h2>
-            <div className="overflow-x-auto"><table className="w-full text-left border-collapse"><thead><tr className="bg-gray-100 border-b"><th className="p-3 text-sm font-semibold">Title</th><th className="p-3 text-sm font-semibold">URL</th><th className="p-3 text-sm font-semibold">Actions</th></tr></thead><tbody>{pages.map((page) => (<tr key={page._id} className="border-b hover:bg-gray-50"><td className="p-3 font-medium">{page.title}</td><td className="p-3 text-gray-500">/{page.slug}</td><td className="p-3 flex gap-2"><button onClick={() => handleEditPage(page)} className="p-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200"><Edit size={16} /></button><button onClick={() => handleDeletePage(page._id)} className="p-2 bg-red-100 text-red-600 rounded hover:bg-red-200"><Trash2 size={16} /></button></td></tr>))}</tbody></table></div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead><tr className="bg-gray-100 border-b"><th className="p-3 text-sm font-semibold">Title</th><th className="p-3 text-sm font-semibold">URL (Auto Generated)</th><th className="p-3 text-sm font-semibold">Actions</th></tr></thead>
+                <tbody>
+                  {pages.map((page) => (
+                    <tr key={page._id} className="border-b hover:bg-gray-50">
+                      <td className="p-3 font-medium">{page.title}</td>
+                      <td className="p-3 text-gray-500">/page/{page.slug}</td>
+                      <td className="p-3 flex gap-2">
+                        <button onClick={() => handleEditPage(page)} className="p-2 bg-blue-100 text-blue-600 rounded hover:bg-blue-200"><Edit size={16} /></button>
+                        <button onClick={() => handleDeletePage(page._id)} className="p-2 bg-red-100 text-red-600 rounded hover:bg-red-200"><Trash2 size={16} /></button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       )}
