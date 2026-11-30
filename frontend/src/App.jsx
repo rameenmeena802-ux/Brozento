@@ -4,7 +4,7 @@ import Navbar from './components/Navbar';
 import HeroSection from './components/HeroSection';
 import CategoryCircles from './components/CategoryCircles';
 import ProductCard from './components/ProductCard';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Instagram } from 'lucide-react';
 import { getProducts, getSettings } from './services/api';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
@@ -23,8 +23,6 @@ import { HelmetProvider } from 'react-helmet-async';
 
 // ===== SHOPIFY STYLE FOOTER - THEME EDITOR SE CONTROL HOGA =====
 const Footer = ({ settings, pages }) => {
-  // Theme Editor me jo pages tick kiye hain, sirf wohi Footer me aayenge
-  // Agar koi tick nahi lagaya to sab aa jayenge
   const footerPages = settings.footerMenuIds && settings.footerMenuIds.length > 0
     ? pages.filter(p => settings.footerMenuIds.includes(p._id))
     : pages;
@@ -41,13 +39,13 @@ const Footer = ({ settings, pages }) => {
             </p>
             {(settings.footerShowContact ?? true) && (
               <>
-                <p className="text-gray-400 text-sm mt-4">📞 {settings.footerPhone || settings.phoneNumber || settings.whatsappNumber || ''}</p>
-                <p className="text-gray-400 text-sm">✉️ {settings.footerEmail || settings.email || ''}</p>
+                <p className="text-gray-400 text-sm mt-4">📞 {settings.footerPhone || settings.whatsappNumber || '0334 8248381'}</p>
+                <p className="text-gray-400 text-sm">✉️ {settings.footerEmail || 'support@brozento.com'}</p>
               </>
             )}
           </div>
 
-          {/* 2. Quick Links - Theme Editor se ON/OFF */}
+          {/* 2. Quick Links */}
           {(settings.footerShowQuickLinks ?? true) && (
             <div>
               <h3 className="font-bold mb-4 uppercase text-sm tracking-wider">Quick Links</h3>
@@ -61,7 +59,7 @@ const Footer = ({ settings, pages }) => {
             </div>
           )}
 
-          {/* 3. Information Pages - THEME EDITOR SE FILTER HUE */}
+          {/* 3. Information Pages */}
           <div>
             <h3 className="font-bold mb-4 uppercase text-sm tracking-wider">Information</h3>
             <div className="flex flex-col gap-2.5 text-sm text-gray-400">
@@ -79,12 +77,12 @@ const Footer = ({ settings, pages }) => {
             </div>
           </div>
 
-          {/* 4. Newsletter - Theme Editor se ON/OFF */}
+          {/* 4. Newsletter */}
           {(settings.footerShowNewsletter ?? true) && (
             <div>
               <h3 className="font-bold mb-4 uppercase text-sm tracking-wider">Stay Updated</h3>
               <p className="text-gray-400 text-sm mb-3">Naye masalay aur offers ke liye follow karein.</p>
-              <a href={`https://wa.me/${settings.whatsappNumber || '923001234567'}`} target="_blank" rel="noreferrer" className="bg-[#25D366] text-white px-5 py-2.5 rounded-full font-bold text-sm inline-block">
+              <a href={`https://wa.me/${settings.whatsappNumber || '923348248381'}`} target="_blank" rel="noreferrer" className="bg-[#25D366] text-white px-5 py-2.5 rounded-full font-bold text-sm inline-block">
                 Order on WhatsApp
               </a>
             </div>
@@ -124,7 +122,6 @@ function App() {
     fetchPages();
   }, []);
 
-  // Home Page - Theme Editor se Trending Count
   const trendingCount = settings.homeTrendingCount || 8;
   const trendingProducts = products.slice(0, trendingCount);
 
@@ -138,13 +135,8 @@ function App() {
               <Routes>
                 <Route path="/" element={
                   <>
-                    {/* Hero - Theme Editor se ON/OFF */}
                     {(settings.homeShowHero ?? true) && <HeroSection />}
-
-                    {/* Categories - Theme Editor se ON/OFF */}
                     {(settings.homeShowCategories ?? true) && <CategoryCircles />}
-
-                    {/* Trending - Theme Editor se ON/OFF */}
                     {(settings.homeShowTrending ?? true) && (
                       <div className="container mx-auto px-4 py-12 mb-10">
                         <div className="flex justify-between items-end mb-8 border-b pb-4">
@@ -164,7 +156,26 @@ function App() {
                       </div>
                     )}
 
-                    {/* Why Us - Theme Editor se ON/OFF */}
+                    {/* ===== INSTAGRAM SECTION ===== */}
+                    {(settings.homeShowInstagram ?? true) && (
+                      <div className="bg-gray-50 py-16">
+                        <div className="container mx-auto px-4 text-center">
+                          <h2 className="text-3xl font-extrabold text-brozentoDark mb-2">Follow Us on Instagram</h2>
+                          <p className="text-gray-500 mb-8">Tag @brozento to get featured on our page</p>
+                          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            {[1, 2, 3, 4].map((i) => (
+                              <a key={i} href={settings.instagramUrl || "https://instagram.com"} target="_blank" rel="noreferrer" className="aspect-square bg-gray-200 rounded-xl overflow-hidden relative group cursor-pointer">
+                                  <img src={`https://source.unsplash.com/random/400x400?food,spices&${i}`} alt="Instagram" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
+                                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                                    <Instagram className="text-white" size={32} />
+                                  </div>
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    )}
+
                     {(settings.homeShowWhyUs ?? true) && (
                       <div className="container mx-auto px-4 pb-14">
                         <div className="bg-gray-50 rounded-2xl p-8 md:p-10 border">
@@ -196,7 +207,7 @@ function App() {
               </Routes>
             </div>
             <Footer settings={settings} pages={pages} />
-            <a href={`https://wa.me/${settings.whatsappNumber || '923001234567'}`} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 left-6 bg-[#25D366] text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 font-bold hover:bg-[#128C7E] transition z-50">
+            <a href={`https://wa.me/${settings.whatsappNumber || '923348248381'}`} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 left-6 bg-[#25D366] text-white px-5 py-3 rounded-full shadow-2xl flex items-center gap-2 font-bold hover:bg-[#128C7E] transition z-50">
               <MessageCircle size={24} /> Order on WhatsApp
             </a>
           </div>

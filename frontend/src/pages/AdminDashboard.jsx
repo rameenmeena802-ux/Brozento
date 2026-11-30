@@ -78,6 +78,7 @@ const AdminDashboard = () => {
     heroImages: [],
     heroVideoUrl: '',
     whatsappNumber: '',
+    instagramUrl: 'https://instagram.com', // NAYA
     // Hero Controls
     heroShowTitle: true,
     heroShowSubtitle: true,
@@ -107,6 +108,7 @@ const AdminDashboard = () => {
     homeTrendingCount: 8,
     homeShowWhyUs: true,
     homeShowReviews: true,
+    homeShowInstagram: true, // NAYA
     homeWhyUsTitle: 'Why Brozento?',
     homeReviewsTitle: 'What Our Customers Say',
   };
@@ -438,7 +440,6 @@ const AdminDashboard = () => {
         </div>
       )}
 
-      {/* ===== SHOPIFY STYLE THEME EDITOR ===== */}
       {activeTab === 'theme' && (
         <div className="container mx-auto p-6 max-w-4xl">
           <div className="bg-white p-8 rounded-xl shadow-md">
@@ -446,7 +447,6 @@ const AdminDashboard = () => {
             <p className="text-gray-500 text-sm mb-6">Yahan se Header Menu, Footer aur Home Page ka pura layout control karo. Save karte hi site pe lag jayega.</p>
             <form onSubmit={handleUpdateSettings} className="space-y-8">
 
-              {/* 1. HEADER MENU */}
               <div className="bg-gray-50 p-4 rounded-lg border">
                 <h3 className="font-bold mb-3">1. Header / Menu - Shopify jesa</h3>
                 <label className="flex items-center gap-2 text-sm font-medium mb-3">
@@ -467,7 +467,6 @@ const AdminDashboard = () => {
                 )}
               </div>
 
-              {/* 2. HERO */}
               <div className="bg-gray-50 p-4 rounded-lg border">
                 <h3 className="font-bold mb-3">2. Hero Banner</h3>
                 <div className="space-y-3 text-sm">
@@ -483,7 +482,6 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              {/* 3. HOME SECTIONS */}
               <div className="bg-gray-50 p-4 rounded-lg border">
                 <h3 className="font-bold mb-3">3. Home Page - Sections ON / OFF</h3>
                 <div className="space-y-2 text-sm">
@@ -493,6 +491,7 @@ const AdminDashboard = () => {
                     ['homeShowTrending', 'Trending Products'],
                     ['homeShowWhyUs', 'Why Us Section'],
                     ['homeShowReviews', 'Customer Reviews Section'],
+                    ['homeShowInstagram', 'Instagram Feed Section'], // NAYA
                   ].map(([key, label]) => (
                     <label key={key} className="flex items-center gap-2 font-medium"><input type="checkbox" checked={siteSettings[key] ?? true} onChange={(e) => setSiteSettings({ ...siteSettings, [key]: e.target.checked })} /> {label}</label>
                   ))}
@@ -503,7 +502,6 @@ const AdminDashboard = () => {
                 </div>
               </div>
 
-              {/* 4. FOOTER */}
               <div className="bg-gray-50 p-4 rounded-lg border">
                 <h3 className="font-bold mb-3">4. Footer - Puri Setting</h3>
                 <div className="space-y-4">
@@ -544,7 +542,17 @@ const AdminDashboard = () => {
           <div className="bg-white p-8 rounded-xl shadow-md">
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><SettingsIcon size={24} /> Website Settings</h2>
             <form onSubmit={handleUpdateSettings} className="space-y-6">
-              <div className="grid grid-cols-2 gap-4"><div><label className="block text-sm font-semibold mb-1">Site Name</label><input type="text" value={siteSettings.siteName || ''} onChange={(e) => setSiteSettings({ ...siteSettings, siteName: e.target.value })} className="w-full px-4 py-2 border rounded-lg" /></div><div><label className="block text-sm font-semibold mb-1">Logo</label><div className="flex gap-2"><input type="text" value={siteSettings.logoUrl || ''} onChange={(e) => setSiteSettings({ ...siteSettings, logoUrl: e.target.value })} className="w-full px-4 py-2 border rounded-lg" placeholder="https://..." /><label className="bg-gray-200 px-3 py-2 rounded-lg cursor-pointer flex items-center"><Upload size={18} /><input type="file" className="hidden" accept="image/*" onChange={async (e) => { if (e.target.files[0]) { const url = await uploadImageToCloudinary(e.target.files[0]); if (url) setSiteSettings({ ...siteSettings, logoUrl: url }); } }} /></label></div></div></div>
+              <div className="grid grid-cols-2 gap-4">
+                <div><label className="block text-sm font-semibold mb-1">Site Name</label><input type="text" value={siteSettings.siteName || ''} onChange={(e) => setSiteSettings({ ...siteSettings, siteName: e.target.value })} className="w-full px-4 py-2 border rounded-lg" /></div>
+                <div><label className="block text-sm font-semibold mb-1">Logo</label><div className="flex gap-2"><input type="text" value={siteSettings.logoUrl || ''} onChange={(e) => setSiteSettings({ ...siteSettings, logoUrl: e.target.value })} className="w-full px-4 py-2 border rounded-lg" placeholder="https://..." /><label className="bg-gray-200 px-3 py-2 rounded-lg cursor-pointer flex items-center"><Upload size={18} /><input type="file" className="hidden" accept="image/*" onChange={async (e) => { if (e.target.files[0]) { const url = await uploadImageToCloudinary(e.target.files[0]); if (url) setSiteSettings({ ...siteSettings, logoUrl: url }); } }} /></label></div></div>
+              </div>
+              
+              {/* YEH NAYA HAI - INSTAGRAM LINK */}
+              <div>
+                <label className="block text-sm font-semibold mb-1">Instagram Profile URL</label>
+                <input type="text" value={siteSettings.instagramUrl || ''} onChange={(e) => setSiteSettings({ ...siteSettings, instagramUrl: e.target.value })} className="w-full px-4 py-2 border rounded-lg" placeholder="https://instagram.com/brozento" />
+              </div>
+
               <div className="bg-gray-50 p-4 rounded-lg border"><h3 className="font-bold mb-2">Top Bar (Marquee)</h3><div className="grid grid-cols-1 md:grid-cols-3 gap-4"><div className="md:col-span-3"><label className="block text-xs font-semibold mb-1">Marquee Text</label><input type="text" value={siteSettings.topBarText || ''} onChange={(e) => setSiteSettings({ ...siteSettings, topBarText: e.target.value })} className="w-full px-3 py-2 border rounded" /></div><div><label className="block text-xs font-semibold mb-1">Background Color</label><input type="color" value={siteSettings.topBarBgColor || '#1a1a1a'} onChange={(e) => setSiteSettings({ ...siteSettings, topBarBgColor: e.target.value })} className="w-full h-10 p-1 border rounded cursor-pointer" /></div><div><label className="block text-xs font-semibold mb-1">Text Color</label><input type="color" value={siteSettings.topBarTextColor || '#ffffff'} onChange={(e) => setSiteSettings({ ...siteSettings, topBarTextColor: e.target.value })} className="w-full h-10 p-1 border rounded cursor-pointer" /></div></div></div>
               <div className="bg-gray-50 p-4 rounded-lg border"><h3 className="font-bold mb-2">Hero Banner</h3><div className="space-y-4"><div><label className="block text-xs font-semibold mb-1">Hero Title</label><input type="text" value={siteSettings.heroTitle || ''} onChange={(e) => setSiteSettings({ ...siteSettings, heroTitle: e.target.value })} className="w-full px-3 py-2 border rounded" /></div><div><label className="block text-xs font-semibold mb-1">Hero Subtitle</label><input type="text" value={siteSettings.heroSubtitle || ''} onChange={(e) => setSiteSettings({ ...siteSettings, heroSubtitle: e.target.value })} className="w-full px-3 py-2 border rounded" /></div><div className="grid grid-cols-2 gap-4"><div><label className="block text-xs font-semibold mb-1">Title Color</label><input type="color" value={siteSettings.heroTitleColor || '#ffffff'} onChange={(e) => setSiteSettings({ ...siteSettings, heroTitleColor: e.target.value })} className="w-full h-10 p-1 border rounded cursor-pointer" /></div><div><label className="block text-xs font-semibold mb-1">Background Color</label><input type="color" value={siteSettings.heroBgColor || '#c40000'} onChange={(e) => setSiteSettings({ ...siteSettings, heroBgColor: e.target.value })} className="w-full h-10 p-1 border rounded cursor-pointer" /></div></div><div><label className="block text-xs font-semibold mb-1">Hero Image URLs (Comma Separated)</label><div className="flex gap-2"><textarea value={siteSettings.heroImages?.join(', ') || ''} onChange={(e) => setSiteSettings({ ...siteSettings, heroImages: e.target.value.split(',').map(u => u.trim()) })} rows="2" className="w-full px-3 py-2 border rounded" /><label className="bg-gray-200 px-3 py-2 rounded-lg cursor-pointer flex items-center h-full"><Upload size={18} /><input type="file" className="hidden" accept="image/*" multiple onChange={async (e) => { const files = Array.from(e.target.files); const urls = []; for (const file of files) { const url = await uploadImageToCloudinary(file); if (url) urls.push(url); } if (urls.length > 0) setSiteSettings({ ...siteSettings, heroImages: [...(siteSettings.heroImages || []), ...urls] }); }} /></label></div></div><div><label className="block text-xs font-semibold mb-1">Hero Video URL</label><input type="text" value={siteSettings.heroVideoUrl || ''} onChange={(e) => setSiteSettings({ ...siteSettings, heroVideoUrl: e.target.value })} className="w-full px-3 py-2 border rounded" /></div></div></div>
               <div><label className="block text-sm font-semibold mb-1">WhatsApp Number</label><input type="text" value={siteSettings.whatsappNumber || ''} onChange={(e) => setSiteSettings({ ...siteSettings, whatsappNumber: e.target.value })} className="w-full px-4 py-2 border rounded-lg" /></div>
