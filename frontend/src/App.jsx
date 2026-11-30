@@ -19,6 +19,8 @@ import Register from './pages/Register';
 import MyOrders from './pages/MyOrders';
 import DynamicPage from './pages/DynamicPage';
 import ContactUs from './pages/ContactUs';
+import BlogList from './pages/BlogList'; // YEH NAYA
+import BlogDetail from './pages/BlogDetail'; // YEH NAYA
 import { HelmetProvider } from 'react-helmet-async';
 
 // ===== SHOPIFY STYLE FOOTER - THEME EDITOR SE CONTROL HOGA =====
@@ -52,6 +54,7 @@ const Footer = ({ settings, pages }) => {
               <div className="flex flex-col gap-2.5 text-sm text-gray-400">
                 <Link to="/" className="hover:text-white">Home</Link>
                 <Link to="/shop" className="hover:text-white">Shop All</Link>
+                <Link to="/blog" className="hover:text-white">Blog</Link> {/* YEH NAYA */}
                 <Link to="/cart" className="hover:text-white">Cart</Link>
                 <Link to="/my-orders" className="hover:text-white">My Orders</Link>
                 <Link to="/contact" className="hover:text-white">Contact Us</Link>
@@ -156,7 +159,6 @@ function App() {
                       </div>
                     )}
 
-                    {/* ===== INSTAGRAM SECTION ===== */}
                     {(settings.homeShowInstagram ?? true) && (
                       <div className="bg-gray-50 py-16">
                         <div className="container mx-auto px-4 text-center">
@@ -192,6 +194,8 @@ function App() {
                     )}
                   </>
                 } />
+                
+                {/* OTHER ROUTES */}
                 <Route path="/shop" element={<Shop />} />
                 <Route path="/product/:id" element={<ProductDetail />} />
                 <Route path="/cart" element={<Cart />} />
@@ -202,6 +206,11 @@ function App() {
                 <Route path="/my-orders" element={<MyOrders />} />
                 <Route path="/page/:slug" element={<DynamicPage />} />
                 <Route path="/contact" element={<ContactUs />} />
+                
+                {/* BLOG ROUTES */}
+                <Route path="/blog" element={<BlogList />} /> {/* YEH NAYA */}
+                <Route path="/blog/:slug" element={<BlogDetail />} /> {/* YEH NAYA */}
+                
                 <Route path="/admin" element={<AdminLogin />} />
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
               </Routes>

@@ -25,9 +25,6 @@ const Navbar = () => {
   }, []);
 
   // ===== THEME EDITOR SE HEADER MENU =====
-  // Agar headerShowPages OFF hai to koi page nahi dikhega
-  // Agar headerMenuIds me kuch tick kiya hai to sirf wohi dikhenge
-  // Agar kuch tick nahi kiya to sab dikhenge
   const headerPages = settings.headerShowPages === false ? [] :
     (settings.headerMenuIds && settings.headerMenuIds.length > 0
       ? pages.filter(p => settings.headerMenuIds.includes(p._id))
@@ -83,6 +80,7 @@ const Navbar = () => {
         <nav className="hidden lg:flex items-center gap-7 font-semibold text-gray-700 text-sm">
           <Link to="/" className="hover:text-brozentoRed transition">Home</Link>
           <Link to="/shop" className="hover:text-brozentoRed transition">Shop All</Link>
+          <Link to="/blog" className="hover:text-brozentoRed transition">Blog</Link> {/* YEH NAYA HAI */}
           {headerPages.slice(0, 4).map((p) => (
             <Link key={p._id} to={`/page/${p.slug}`} className="hover:text-brozentoRed transition">{p.title}</Link>
           ))}
@@ -128,7 +126,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      {/* MOBILE MENU - Pehle kaam nahi karta tha, ab karega */}
+      {/* MOBILE MENU */}
       {mobileOpen && (
         <div className="fixed inset-0 bg-black/50 z-[60] lg:hidden" onClick={() => setMobileOpen(false)}>
           <div className="bg-white w-[85%] max-w-xs h-full p-5 shadow-xl overflow-y-auto" onClick={e => e.stopPropagation()}>
@@ -143,6 +141,7 @@ const Navbar = () => {
             <div className="flex flex-col gap-4 font-semibold text-gray-800">
               <Link to="/" onClick={() => setMobileOpen(false)}>Home</Link>
               <Link to="/shop" onClick={() => setMobileOpen(false)}>Shop All</Link>
+              <Link to="/blog" onClick={() => setMobileOpen(false)}>Blog</Link> {/* MOBILE MENU MEIN BHI ADD KIYA */}
               {headerPages.map((p) => (
                 <Link key={p._id} to={`/page/${p.slug}`} onClick={() => setMobileOpen(false)}>{p.title}</Link>
               ))}

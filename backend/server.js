@@ -1,4 +1,3 @@
-
 const express = require('express');
 const cors = require('cors');
 const dotenv = require('dotenv');
@@ -18,6 +17,7 @@ const pageRoutes = require('./routes/pageRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const reviewRoutes = require('./routes/reviewRoutes');
 const analyticsRoutes = require('./routes/analyticsRoutes');
+const blogRoutes = require('./routes/blogRoutes'); // YEH NAYA ADD HUA HAI
 
 const app = express();
 
@@ -50,6 +50,7 @@ app.use('/api/pages', pageRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/reviews', reviewRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/blogs', blogRoutes); // YEH NAYA ADD HUA HAI
 
 app.get('/', (req, res) => {
   res.json({
