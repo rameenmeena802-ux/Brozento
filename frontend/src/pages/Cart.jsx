@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../context/CartContext';
-import Navbar from '../components/Navbar';
 
 const Cart = () => {
   const { cartItems, removeFromCart, updateQuantity, getCartTotal } = useCart();
@@ -10,7 +9,6 @@ const Cart = () => {
   if (cartItems.length === 0) {
     return (
       <div>
-        <Navbar />
         <div className="min-h-[60vh] flex flex-col items-center justify-center font-sans">
           <ShoppingBag size={64} className="text-gray-300 mb-4" />
           <h2 className="text-2xl font-bold text-gray-800 mb-2">Your Cart is Empty</h2>
@@ -25,12 +23,10 @@ const Cart = () => {
 
   return (
     <div>
-      <Navbar />
       <div className="container mx-auto px-4 py-12 font-sans">
         <h1 className="text-3xl font-extrabold text-brozentoDark mb-8">Shopping Cart</h1>
         
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Cart Items List */}
           <div className="lg:col-span-2 space-y-4">
             {cartItems.map((item) => (
               <div key={`${item._id}-${item.variantName}`} className="flex items-center gap-4 bg-white p-4 rounded-xl shadow-sm border border-gray-100">
@@ -43,7 +39,6 @@ const Cart = () => {
                   <p className="text-brozentoRed font-bold">Rs {item.price}</p>
                 </div>
 
-                {/* Quantity Controls */}
                 <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
                   <button onClick={() => updateQuantity(item._id, item.variantName, item.quantity - 1)} className="px-3 py-1 bg-gray-100 hover:bg-gray-200 font-bold">-</button>
                   <span className="px-4 font-semibold">{item.quantity}</span>
@@ -59,7 +54,6 @@ const Cart = () => {
             ))}
           </div>
 
-          {/* Order Summary */}
           <div className="lg:col-span-1 bg-white p-6 rounded-xl shadow-md h-max sticky top-6">
             <h2 className="text-xl font-bold mb-4 border-b pb-4">Order Summary</h2>
             

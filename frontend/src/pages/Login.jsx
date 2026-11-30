@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Mail, Lock, ArrowRight } from 'lucide-react';
-import Navbar from '../components/Navbar';
 
 const Login = () => {
   const [formData, setFormData] = useState({ email: '', password: '' });
@@ -23,12 +22,10 @@ const Login = () => {
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Login failed');
       
-      // Check karein ke user customer hai ya nahi
       if (data.user.role !== 'customer') {
         throw new Error('Please use the correct login page for Admin');
       }
 
-      // CUSTOMER TOKEN save karein (userToken)
       localStorage.setItem('userToken', data.token);
       localStorage.setItem('user', JSON.stringify(data.user));
       navigate('/');
@@ -39,7 +36,6 @@ const Login = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="flex items-center justify-center py-20 px-4">
         <div className="bg-white p-8 rounded-xl shadow-lg w-full max-w-md">
           <h2 className="text-3xl font-extrabold text-brozentoDark text-center mb-6">Welcome Back</h2>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import { Package, ArrowLeft } from 'lucide-react';
 
 const MyOrders = () => {
@@ -21,11 +20,7 @@ const MyOrders = () => {
 
   const fetchOrders = async (phone) => {
     try {
-      // Yahan hum user ke phone number se orders fetch kar rahe hain
-      // Lekin user ke paas abhi phone number nahi hai, isliye hum email use karenge
-      // Filhal hum saare orders fetch kar rahe hain, baad mein filter karenge
-      const res = await fetch(`https://brozento-backend.vercel.app
- Copy new URL/api/orders`);
+      const res = await fetch(`https://brozento-backend.vercel.app/api/orders`);
       const data = await res.json();
       setOrders(data);
       setLoading(false);
@@ -38,7 +33,6 @@ const MyOrders = () => {
   if (!user) {
     return (
       <div className="min-h-screen bg-gray-50 font-sans">
-        <Navbar />
         <div className="flex flex-col items-center justify-center min-h-[60vh]">
           <h2 className="text-2xl font-bold text-gray-800 mb-4">Please Login to view your orders</h2>
           <Link to="/login" className="bg-brozentoRed text-white px-6 py-3 rounded-lg font-bold hover:bg-red-700 transition">
@@ -51,7 +45,6 @@ const MyOrders = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="container mx-auto px-4 py-12">
         <Link to="/" className="inline-flex items-center gap-2 text-gray-500 hover:text-brozentoRed mb-6">
           <ArrowLeft size={18} /> Back to Home

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import { ArrowRight } from 'lucide-react';
 
 const BlogList = () => {
@@ -14,11 +13,10 @@ const BlogList = () => {
       .catch(err => console.error(err));
   }, []);
 
-  if (loading) return <div><Navbar /><p className="text-center py-20">Loading blogs...</p></div>;
+  if (loading) return <div><p className="text-center py-20">Loading blogs...</p></div>;
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="container mx-auto px-4 py-16 max-w-5xl">
         <h1 className="text-4xl font-extrabold text-brozentoDark text-center mb-12">Brozento Blog</h1>
         

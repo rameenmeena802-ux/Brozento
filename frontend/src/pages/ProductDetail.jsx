@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import { useCart } from '../context/CartContext';
 import { Star, ShoppingCart, ArrowLeft, Truck, Minus, Plus } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
@@ -15,11 +14,9 @@ const ProductDetail = () => {
   const [newReview, setNewReview] = useState({ userName: '', rating: 5, comment: '' });
   const [reviewStatus, setReviewStatus] = useState('');
 
-  // Variant & Quantity States
   const [selectedVariant, setSelectedVariant] = useState(null);
   const [quantity, setQuantity] = useState(1);
 
-  // API URL
   const API_BASE = 'https://brozento-backend.vercel.app/api';
 
   useEffect(() => {
@@ -61,8 +58,8 @@ const ProductDetail = () => {
     addToCart(productToAdd);
   };
 
-  if (loading) return <div><Navbar /><p className="text-center py-20">Loading...</p></div>;
-  if (!product) return <div><Navbar /><p className="text-center py-20">Product not found</p></div>;
+  if (loading) return <div><p className="text-center py-20">Loading...</p></div>;
+  if (!product) return <div><p className="text-center py-20">Product not found</p></div>;
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
@@ -73,7 +70,6 @@ const ProductDetail = () => {
         <meta property="og:image" content={product.image} />
       </Helmet>
 
-      <Navbar />
       <div className="container mx-auto px-4 py-8">
         <Link to="/shop" className="inline-flex items-center gap-2 text-gray-500 hover:text-brozentoRed mb-6"><ArrowLeft size={18} /> Back to Shop</Link>
 
@@ -96,7 +92,6 @@ const ProductDetail = () => {
 
             <p className="text-gray-600 mb-6 text-lg">{product.description || "Premium quality restaurant-grade masala."}</p>
 
-            {/* VARIANTS BUTTONS */}
             {product.variants && product.variants.length > 0 && (
               <div className="mb-6">
                 <label className="block text-sm font-semibold text-gray-700 mb-2">Select Size/Weight:</label>
@@ -110,7 +105,6 @@ const ProductDetail = () => {
               </div>
             )}
 
-            {/* QUANTITY SELECTOR */}
             <div className="mb-6 flex items-center gap-4">
               <label className="text-sm font-semibold text-gray-700">Quantity:</label>
               <div className="flex items-center border border-gray-300 rounded-lg overflow-hidden">
@@ -127,7 +121,6 @@ const ProductDetail = () => {
           </div>
         </div>
 
-        {/* REVIEWS SECTION */}
         <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 md:p-10 mt-8">
           <h2 className="text-2xl font-bold mb-6">Customer Reviews ({reviews.length})</h2>
           <div className="space-y-4 mb-8">

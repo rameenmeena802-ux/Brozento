@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle } from 'lucide-react';
-import Navbar from '../components/Navbar';
 
 const OrderSuccess = () => {
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="flex flex-col items-center justify-center min-h-[70vh] px-4 text-center">
         <CheckCircle size={80} className="text-green-500 mb-6" />
         <h1 className="text-4xl font-extrabold text-brozentoDark mb-4">Order Placed Successfully!</h1>

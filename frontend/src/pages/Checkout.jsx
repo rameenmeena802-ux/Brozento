@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
-import Navbar from '../components/Navbar';
 import { CheckCircle, Smartphone, Building, Truck, Upload } from 'lucide-react';
 
 const Checkout = () => {
@@ -22,7 +21,6 @@ const Checkout = () => {
   const [deliveryFee, setDeliveryFee] = useState(0);
   const [selectedCityCharge, setSelectedCityCharge] = useState(null);
 
-  // Screenshot Upload States
   const [screenshot, setScreenshot] = useState(null);
   const [uploading, setUploading] = useState(false);
 
@@ -57,7 +55,6 @@ const Checkout = () => {
     }
   };
 
-  // Screenshot upload function (Cloudinary use karein)
   const uploadScreenshot = async (file) => {
     const formData = new FormData();
     formData.append('image', file);
@@ -140,44 +137,24 @@ const Checkout = () => {
   };
 
   const paymentOptions = [
-    { 
-      id: 'JazzCash', 
-      label: 'JazzCash', 
-      icon: <Smartphone size={20} />, 
-      details: 'JazzCash Number: 0301-7654321 (Title: Brozento)' 
-    },
-    { 
-      id: 'EasyPaisa', 
-      label: 'EasyPaisa', 
-      icon: <Smartphone size={20} />, 
-      details: 'EasyPaisa Number: 0300-1234567 (Title: Brozento)' 
-    },
-    { 
-      id: 'Bank', 
-      label: 'Bank Transfer', 
-      icon: <Building size={20} />, 
-      details: 'Meezan Bank: PK00 MEZN 0000 0000 0000 (Title: Brozento)' 
-    },
+    { id: 'JazzCash', label: 'JazzCash', icon: <Smartphone size={20} />, details: 'JazzCash Number: 0301-7654321 (Title: Brozento)' },
+    { id: 'EasyPaisa', label: 'EasyPaisa', icon: <Smartphone size={20} />, details: 'EasyPaisa Number: 0300-1234567 (Title: Brozento)' },
+    { id: 'Bank', label: 'Bank Transfer', icon: <Building size={20} />, details: 'Meezan Bank: PK00 MEZN 0000 0000 0000 (Title: Brozento)' },
   ];
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="container mx-auto px-4 py-12">
         <h1 className="text-3xl font-extrabold text-brozentoDark mb-8 text-center">Checkout</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          
           <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-md">
             <form onSubmit={handleSubmit}>
-              
               <h2 className="text-xl font-bold mb-4 border-b pb-2">Shipping Details</h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <input type="text" name="customerName" placeholder="Full Name" required value={formData.customerName} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brozentoRed" />
                 <input type="text" name="phone" placeholder="Phone Number (03xx-xxxxxxx)" required value={formData.phone} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brozentoRed" />
-                
                 <input type="email" name="email" placeholder="Email Address (for order confirmation)" required value={formData.email} onChange={handleChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brozentoRed md:col-span-2" />
-                
                 <div className="md:col-span-2">
                   <label className="block text-sm font-semibold text-gray-600 mb-1">Select City</label>
                   <select name="city" required value={formData.city} onChange={handleCityChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brozentoRed bg-white">
@@ -189,7 +166,6 @@ const Checkout = () => {
                     ))}
                   </select>
                 </div>
-
                 <textarea name="address" placeholder="Complete Address (House #, Street, Area)" required value={formData.address} onChange={handleChange} rows="3" className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-brozentoRed md:col-span-2"></textarea>
               </div>
 
@@ -222,7 +198,6 @@ const Checkout = () => {
             </form>
           </div>
 
-          {/* Order Summary */}
           <div className="lg:col-span-1 bg-white p-6 rounded-xl shadow-md h-max sticky top-6">
             <h2 className="text-xl font-bold mb-4 border-b pb-4">Your Order</h2>
             <div className="space-y-3 mb-4 max-h-60 overflow-y-auto">
@@ -233,7 +208,6 @@ const Checkout = () => {
                 </div>
               ))}
             </div>
-            
             <div className="border-t pt-3 space-y-2">
               <div className="flex justify-between text-gray-600">
                 <span>Subtotal</span>
@@ -251,7 +225,6 @@ const Checkout = () => {
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
