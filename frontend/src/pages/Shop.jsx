@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import ProductCard from '../components/ProductCard';
 import { Search } from 'lucide-react';
 import { getProducts } from '../services/api';
@@ -26,7 +25,6 @@ const Shop = () => {
   }, []);
 
   useEffect(() => {
-    // URL se search query update karein
     const querySearch = searchParams.get('search') || '';
     setSearchTerm(querySearch);
   }, [searchParams]);
@@ -60,7 +58,6 @@ const Shop = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="container mx-auto px-4 py-8">
         <div className="text-center mb-10">
           <h1 className="text-4xl font-extrabold text-brozentoDark mb-3">Shop All Products</h1>
