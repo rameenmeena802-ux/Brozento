@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Navbar from '../components/Navbar';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 
 const ContactUs = () => {
@@ -32,7 +31,6 @@ const ContactUs = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 font-sans">
-      <Navbar />
       <div className="container mx-auto px-4 py-16 max-w-5xl">
         <h1 className="text-4xl font-extrabold text-brozentoDark text-center mb-12">Contact Us</h1>
 
@@ -54,7 +52,7 @@ const ContactUs = () => {
                 <div className="bg-red-50 p-3 rounded-full text-brozentoRed"><Mail size={24} /></div>
                 <div>
                   <p className="font-semibold text-gray-800">Email</p>
-                  <p className="text-gray-600">brozentoofficial.com</p>
+                  <p className="text-gray-600">brozentoofficial@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-center gap-4">
