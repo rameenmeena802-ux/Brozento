@@ -137,8 +137,8 @@ const Checkout = () => {
   };
 
   const paymentOptions = [
-    { id: 'JazzCash', label: 'JazzCash', icon: <Smartphone size={20} />, details: 'JazzCash Number: 0301-7654321 (Title: Brozento)' },
-    { id: 'EasyPaisa', label: 'EasyPaisa', icon: <Smartphone size={20} />, details: 'EasyPaisa Number: 0300-1234567 (Title: Brozento)' },
+    { id: 'JazzCash', label: 'JazzCash', icon: <Smartphone size={20} />, details: 'JazzCash Number: 0321-3978381 (Title: Brozento)' },
+    { id: 'EasyPaisa', label: 'EasyPaisa', icon: <Smartphone size={20} />, details: 'EasyPaisa Number: 03348248381 (Title: Brozento)' },
     { id: 'Bank', label: 'Bank Transfer', icon: <Building size={20} />, details: 'Meezan Bank: PK00 MEZN 0000 0000 0000 (Title: Brozento)' },
   ];
 
